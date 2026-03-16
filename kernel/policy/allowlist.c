@@ -373,7 +373,7 @@ struct root_profile *ksu_get_root_profile(uid_t uid)
 		goto use_default;
 	}
 
-	if (unlikely(allow_shell && uid == SHELL_UID)) {
+	if (allow_shell && uid == SHELL_UID) {
 		goto use_default;
 	}
 
