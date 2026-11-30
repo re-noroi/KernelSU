@@ -255,5 +255,17 @@ static void ksu_stop_input_hook_runtime()
 	pr_info("stop input_hook\n");
 }
 
+static unsigned int volumeup_pressed_count = 0;
+
+static bool is_volumeup_enough(unsigned int count)
+{
+	return count >= 3;
+}
+
+bool ksu_is_fastbootd_requested(void)
+{
+	return !ksu_boot_completed && is_volumeup_enough(volumeup_pressed_count);
+}
+
 void __init ksu_ksud_init() { }
 
